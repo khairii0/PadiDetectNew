@@ -1,0 +1,40 @@
+<nav>
+    <ul class="space-y-2">
+
+        <li>
+            <a href="{{ url_for('dashboard') }}"
+               class="flex items-center p-3 rounded-lg">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('penyakit') }}"
+               class="flex items-center p-3 rounded-lg">
+                Data Penyakit
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('riwayat') }}"
+               class="flex items-center p-3 rounded-lg">
+                Riwayat Deteksi
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('users') }}"
+               class="flex items-center p-3 rounded-lg">
+                Users
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('logout') }}"
+               class="flex items-center p-3 rounded-lg text-red-500">
+                Logout
+            </a>
+        </li>
+
+    </ul>
+</nav>

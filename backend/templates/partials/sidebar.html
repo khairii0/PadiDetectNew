@@ -1,0 +1,133 @@
+    {% set current_page = request.endpoint %}
+
+    <aside class="w-72 min-h-screen bg-gradient-to-b from-green-950 via-green-900 to-emerald-900 text-white flex flex-col shadow-2xl">
+
+        <!-- Logo -->
+        <div class="px-6 py-6 border-b border-green-800">
+
+            <div class="flex items-center gap-3">
+
+                <img
+                    src="{{ url_for('static', filename='images/logo.png') }}"
+                    alt="Logo"
+                    class="w-12 h-12 object-contain"
+                >
+
+                <div>
+                    <h1 class="text-xl font-bold text-white">
+                        PadiDetect
+                    </h1>
+
+                    <p class="text-xs text-green-200">
+                        Rice Disease AI
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Menu -->
+        <div class="flex-1 px-4 py-5">
+
+            <p class="text-xs uppercase text-green-300 mb-3 px-3 tracking-wider">
+                Main Menu
+            </p>
+
+            <nav class="space-y-2">
+
+                <!-- Dashboard -->
+                <a href="{{ url_for('dashboard') }}"
+    class="flex items-center gap-3 px-4 py-3 rounded-xl
+    {% if current_page == 'dashboard' %}
+        bg-green-600 text-white shadow-lg
+    {% else %}
+        text-green-100 hover:bg-green-800 transition
+    {% endif %}">
+
+       <i class="fa-solid fa-chart-line text-lg w-5 text-center"></i>
+
+        <span class="font-medium">
+            Dashboard
+        </span>
+
+    </a>
+
+                <!-- Penyakit -->
+                <a href="{{ url_for('penyakit_page') }}"
+    class="flex items-center gap-3 px-4 py-3 rounded-xl
+    {% if current_page in ['penyakit_page', 'create_penyakit', 'edit_penyakit'] %}
+        bg-green-600 text-white shadow-lg
+    {% else %}
+        text-green-100 hover:bg-green-800 transition
+    {% endif %}">
+
+       <i class="fa-solid fa-seedling text-lg w-5 text-center"></i>
+
+        <span>
+            Penyakit
+        </span>
+
+    </a>
+
+                <!-- Riwayat -->
+            <a href="{{ url_for('riwayat_page') }}"
+    class="flex items-center gap-3 px-4 py-3 rounded-xl
+    {% if current_page in ['riwayat_page', 'create_riwayat', 'edit_riwayat'] %}
+        bg-green-600 text-white shadow-lg
+    {% else %}
+        text-green-100 hover:bg-green-800 transition
+    {% endif %}">
+
+       <i class="fa-solid fa-clock-rotate-left text-lg w-5 text-center"></i>
+
+        <span>
+            Riwayat Deteksi
+        </span>
+
+    </a>
+
+                <!-- Users -->
+                <a href="{{ url_for('users_page') }}"
+    class="flex items-center gap-3 px-4 py-3 rounded-xl
+    {% if current_page in ['users_page', 'create_user', 'edit_user'] %}
+        bg-green-600 text-white shadow-lg
+    {% else %}
+        text-green-100 hover:bg-green-800 transition
+    {% endif %}">
+
+        <i class="fa-solid fa-users text-lg w-5 text-center"></i>
+
+        <span>
+            Users
+        </span>
+
+    </a>
+
+            </nav>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="p-4 border-t border-green-800">
+
+            <div class="mb-4 text-center">
+
+                <p class="text-[11px] text-green-400">
+                    AI Rice Disease Detection
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('logout') }}"
+            class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 transition font-medium">
+
+               <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>

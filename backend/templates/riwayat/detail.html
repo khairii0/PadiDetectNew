@@ -1,0 +1,64 @@
+{% extends 'layouts/app.html' %}
+
+{% block title %}Detail Riwayat{% endblock %}
+
+{% block page_title %}Detail Riwayat{% endblock %}
+
+{% block content %}
+
+<div class="bg-white rounded-2xl shadow p-8">
+
+```
+<h2 class="text-2xl font-bold mb-6">
+    Detail Hasil Deteksi
+</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <div>
+        <label class="font-semibold">ID Deteksi</label>
+        <p>{{ riwayat.deteksi_id }}</p>
+    </div>
+
+    <div>
+        <label class="font-semibold">User</label>
+        <p>{{ riwayat.user.nama if riwayat.user else '-' }}</p>
+    </div>
+
+    <div>
+        <label class="font-semibold">Penyakit</label>
+        <p>{{ riwayat.penyakit_terdeteksi }}</p>
+    </div>
+
+    <div>
+        <label class="font-semibold">Confidence</label>
+        <p>{{ riwayat.tingkat_keyakinan }}%</p>
+    </div>
+
+    <div>
+        <label class="font-semibold">Keparahan</label>
+        <p>{{ riwayat.tingkat_keparahan }}</p>
+    </div>
+
+    <div>
+        <label class="font-semibold">Tanggal</label>
+        <p>{{ riwayat.waktu_deteksi }}</p>
+    </div>
+
+</div>
+
+<div class="mt-8">
+
+    <a href="{{ url_for('riwayat_page') }}"
+       class="px-5 py-3 bg-green-600 text-white rounded-xl">
+
+        Kembali
+
+    </a>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

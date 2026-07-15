@@ -1,0 +1,73 @@
+{% extends 'layouts/app.html' %}
+
+{% block title %}Edit Penyakit{% endblock %}
+{% block page_title %}Edit Penyakit{% endblock %}
+
+{% block content %}
+
+<div class="bg-white rounded-2xl shadow p-6">
+
+    <form action="{{ url_for('update_penyakit', id=penyakit.penyakit_id) }}"
+          method="POST">
+
+        <div class="mb-4">
+            <label>Nama Penyakit</label>
+            <input
+                type="text"
+                name="nama_penyakit"
+                value="{{ penyakit.nama_penyakit }}"
+                class="w-full border rounded-lg p-3"
+                required>
+        </div>
+
+        <div class="mb-4">
+            <label>Deskripsi</label>
+            <textarea
+                name="deskripsi"
+                rows="3"
+                class="w-full border rounded-lg p-3">{{ penyakit.deskripsi }}</textarea>
+        </div>
+
+        <div class="mb-4">
+            <label>Gejala</label>
+            <textarea
+                name="gejala"
+                rows="4"
+                class="w-full border rounded-lg p-3">{{ penyakit.gejala }}</textarea>
+        </div>
+
+        <div class="mb-4">
+            <label>Pengendalian Kimia</label>
+            <textarea
+                name="pengendalian_kimia"
+                rows="4"
+                class="w-full border rounded-lg p-3">{{ penyakit.pengendalian_kimia }}</textarea>
+        </div>
+
+        <div class="mb-4">
+            <label>Pengendalian Alami</label>
+            <textarea
+                name="pengendalian_alami"
+                rows="4"
+                class="w-full border rounded-lg p-3">{{ penyakit.pengendalian_alami }}</textarea>
+        </div>
+
+        <div class="mb-4">
+            <label>Pencegahan</label>
+            <textarea
+                name="pencegahan"
+                rows="4"
+                class="w-full border rounded-lg p-3">{{ penyakit.pencegahan }}</textarea>
+        </div>
+
+        <button
+            type="submit"
+            class="px-6 py-3 bg-blue-600 text-white rounded-xl">
+            Update
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

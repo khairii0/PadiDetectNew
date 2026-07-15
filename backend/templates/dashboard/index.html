@@ -1,0 +1,248 @@
+{% extends 'layouts/app.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+
+<div class="mb-8">
+
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-green-700 via-emerald-600 to-green-500 p-8 shadow-xl">
+
+        <div class="absolute right-0 top-0 opacity-10 text-[180px] leading-none">
+            🌾
+        </div>
+
+        <div class="relative z-10">
+
+            <p class="text-green-100 text-sm uppercase tracking-wider mb-2">
+                Administrator Panel
+            </p>
+
+            <h1 class="text-3xl md:text-4xl font-bold text-white mb-3">
+                Selamat Datang, {{ session.user_name }}
+            </h1>
+
+            <p class="text-green-100 max-w-3xl">
+                Kelola data penyakit daun padi, pengguna aplikasi, serta
+                riwayat deteksi AI melalui dashboard PadiDetect.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= STATISTIK ================= -->
+
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+        <div class="flex justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Total Penyakit</p>
+                <h3 class="text-4xl font-bold text-green-600 mt-2">
+                    {{ total_penyakit }}
+                </h3>
+            </div>
+
+            <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center text-2xl">
+                🌾
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+        <div class="flex justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Total User</p>
+                <h3 class="text-4xl font-bold text-blue-600 mt-2">
+                    {{ total_users }}
+                </h3>
+            </div>
+
+            <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-2xl">
+                👤
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+        <div class="flex justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Total Deteksi</p>
+                <h3 class="text-4xl font-bold text-purple-600 mt-2">
+                    {{ total_deteksi }}
+                </h3>
+            </div>
+
+            <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center text-2xl">
+                🤖
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+        <div class="flex justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Deteksi Hari Ini</p>
+                <h3 class="text-4xl font-bold text-red-600 mt-2">
+                    {{ hari_ini }}
+                </h3>
+            </div>
+
+            <div class="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center text-2xl">
+                📈
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= CHART ================= -->
+
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-8">
+
+    <div class="xl:col-span-2 bg-white rounded-2xl border border-gray-100 p-6">
+
+        <h3 class="text-xl font-bold text-gray-800 mb-5">
+            Deteksi per Penyakit
+        </h3>
+
+        <div id="barChart"></div>
+
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-100 p-6">
+
+        <h3 class="text-xl font-bold text-gray-800 mb-5">
+            Distribusi Penyakit
+        </h3>
+
+        <div id="pieChart"></div>
+
+    </div>
+
+</div>
+
+<!-- ================= RIWAYAT ================= -->
+
+<div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-8">
+
+    <h3 class="text-xl font-bold text-gray-800 mb-5">
+        10 Riwayat Deteksi Terbaru
+    </h3>
+
+    <div class="overflow-x-auto">
+
+        <table class="w-full">
+
+            <thead>
+                <tr class="border-b">
+
+                    <th class="py-3 text-left">User</th>
+                    <th class="py-3 text-left">Penyakit</th>
+                    <th class="py-3 text-left">Confidence</th>
+                    <th class="py-3 text-left">Keparahan</th>
+                    <th class="py-3 text-left">Waktu</th>
+
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in recent_detections %}
+
+                <tr class="border-b hover:bg-gray-50">
+
+                    <td class="py-3">
+                        {{ item.user.nama if item.user else '-' }}
+                    </td>
+
+                    <td class="py-3">
+                        {{ item.penyakit_terdeteksi }}
+                    </td>
+
+                    <td class="py-3">
+                        {{ item.tingkat_keyakinan }}%
+                    </td>
+
+                    <td class="py-3">
+                        {{ item.tingkat_keparahan }}
+                    </td>
+
+                    <td class="py-3">
+                        {{ item.waktu_deteksi.strftime('%d-%m-%Y %H:%M') }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= CHART SCRIPT ================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+<script>
+
+const diseaseLabels = [
+    {% for disease, total in disease_stats %}
+        "{{ disease }}",
+    {% endfor %}
+];
+
+const diseaseValues = [
+    {% for disease, total in disease_stats %}
+        {{ total }},
+    {% endfor %}
+];
+
+// BAR CHART
+new ApexCharts(
+    document.querySelector("#barChart"),
+    {
+        chart:{
+            type:'bar',
+            height:350
+        },
+        series:[{
+            name:'Deteksi',
+            data:diseaseValues
+        }],
+        xaxis:{
+            categories:diseaseLabels
+        },
+        colors:['#16a34a']
+    }
+).render();
+
+// PIE CHART
+new ApexCharts(
+    document.querySelector("#pieChart"),
+    {
+        chart:{
+            type:'pie',
+            height:350
+        },
+        labels:diseaseLabels,
+        series:diseaseValues
+    }
+).render();
+
+</script>
+
+{% endblock %}

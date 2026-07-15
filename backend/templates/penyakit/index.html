@@ -1,0 +1,136 @@
+{% extends 'layouts/app.html' %}
+
+{% block title %}
+Data Penyakit
+{% endblock %}
+
+{% block page_title %}
+Data Penyakit
+{% endblock %}
+
+{% block content %}
+
+<div class="flex items-center justify-between mb-6">
+
+<div>
+    <h1 class="text-2xl font-bold text-gray-800">
+        Data Penyakit Padi
+    </h1>
+
+    <p class="text-gray-500">
+        Kelola data penyakit yang digunakan oleh sistem AI.
+    </p>
+</div>
+
+<a
+    href="{{ url_for('create_penyakit') }}"
+    class="px-5 py-3 bg-green-600 hover:bg-green-700 text-white rounded-xl shadow transition">
+
+    + Tambah Penyakit
+
+</a>
+
+</div>
+
+<div class="bg-white rounded-2xl shadow border border-gray-100 overflow-hidden">
+
+<div class="overflow-x-auto">
+
+    <table class="w-full">
+
+        <thead class="bg-gray-50">
+
+            <tr>
+
+                <th class="px-6 py-4 text-left">
+                    ID
+                </th>
+
+                <th class="px-6 py-4 text-left">
+                    Nama Penyakit
+                </th>
+
+                <th class="px-6 py-4 text-left">
+                    Gejala
+                </th>
+
+                <th class="px-6 py-4 text-center">
+                    Aksi
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% if penyakit_list %}
+
+                {% for penyakit in penyakit_list %}
+
+                <tr class="border-t hover:bg-gray-50">
+
+                    <td class="px-6 py-4">
+                        {{ penyakit.penyakit_id }}
+                    </td>
+
+                    <td class="px-6 py-4 font-semibold text-green-700">
+                        {{ penyakit.nama_penyakit }}
+                    </td>
+
+                    <td class="px-6 py-4 text-gray-600">
+                        {{ penyakit.gejala[:100] }}...
+                    </td>
+
+                    <td class="px-6 py-4">
+
+                        <div class="flex justify-center gap-2">
+
+                            <a
+                                href="{{ url_for('edit_penyakit', id=penyakit.penyakit_id) }}"
+                                class="px-3 py-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded-lg transition">
+
+                                Edit
+
+                            </a>
+
+                            <a
+                                href="{{ url_for('delete_penyakit', id=penyakit.penyakit_id) }}"
+                                onclick="return confirm('Yakin ingin menghapus data ini?')"
+                                class="px-3 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition">
+
+                                Hapus
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center py-10 text-gray-500">
+
+                        Belum ada data penyakit.
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</div>
+
+{% endblock %}
